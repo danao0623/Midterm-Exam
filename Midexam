@@ -1,0 +1,113 @@
+def bubble_sort(arr):
+    n = len(arr)
+    
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    
+    return arr
+
+arr = [5, 1, 4, 2, 8]
+sorted_arr = bubble_sort(arr)
+
+print(sorted_arr)
+
+def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))
+
+def min_coins(amount):
+    coins = [25, 10, 5, 1]
+    used = []
+
+    for coin in coins:
+        while amount >= coin:
+            amount -= coin
+            used.append(coin)
+
+    return used
+
+
+used = min_coins(63)
+print("Number of coins:", len(used))
+print("Coins used:", used)
+
+class Node:
+    def __init__(self, val, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+ 
+def dfs_search(root, target):
+    if root is None:
+        return False
+    if root.val == target:
+        return True
+    return dfs_search(root.left, target) or dfs_search(root.right, target)
+ 
+root = Node(5,
+            Node(3, Node(2), Node(4)),
+            Node(8, None, Node(7)))
+ 
+print("Found" if dfs_search(root, 7) else "Not Found")
+
+from collections import deque
+
+# Stack
+stack = []
+stack.append(10)   # push 10
+stack.append(20)   # push 20
+stack.pop()        # pop -> 移除 20
+stack.append(30)   # push 30
+print("Stack:", stack)
+
+# Queue
+queue = deque()
+queue.append(10)   # enqueue 10
+queue.append(20)   # enqueue 20
+queue.popleft()    # dequeue -> 移除 10
+queue.append(30)   # enqueue 30
+print("Queue:", list(queue))
+
+class ListNode:
+    def __init__(self, val):
+        self.val = val
+        self.next = None
+
+
+head = ListNode(1)
+head.next = ListNode(2)
+head.next.next = ListNode(3)
+head.next.next.next = ListNode(4)
+
+curr = head
+while curr:
+    print(curr.val, end=" ")
+    curr = curr.next
+
+import math
+
+A = (1, 1)
+B = (4, 4)
+C = (6, 1)
+P = (3, 2)
+
+def l1(p, q):
+    return abs(p[0] - q[0]) + abs(p[1] - q[1])
+
+def l2(p, q):
+    return math.sqrt((p[0] - q[0])**2 + (p[1] - q[1])**2)
+
+print("L1 distances:")
+print("A:", l1(P, A))
+print("B:", l1(P, B))
+print("C:", l1(P, C))
+
+print("L2 distances:")
+print("A:", round(l2(P, A), 3))
+print("B:", round(l2(P, B), 3))
+print("C:", round(l2(P, C), 3))
